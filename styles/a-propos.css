@@ -1,0 +1,546 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* HEADER FIXE */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(29, 78, 216, 0.1);
+    z-index: 1000;
+    padding: 1rem 0;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #1d4ed8, #007bff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* CHECKBOX MOBILE CACHÉE */
+.mobile-menu-toggle {
+    display: none;
+}
+
+/* BURGER MOBILE */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 8px;
+    gap: 4px;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: #1d4ed8;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* MENU DESKTOP */
+.main-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+.menu-item {
+    position: relative;
+}
+
+.menu-item-header {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: color 0.3s;
+    white-space: nowrap;
+}
+
+.menu-item-header:hover {
+    color: #1d4ed8;
+}
+
+.arrow {
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+}
+
+.submenu-toggle {
+    display: none;
+}
+
+.submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 280px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    border-radius: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    padding: 15px 0;
+    z-index: 1001;
+}
+
+.menu-item:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.submenu-item {
+    display: block;
+    padding: 12px 25px;
+    color: #555;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+}
+
+.submenu-item:hover {
+    background: #f8f9ff;
+    color: #1d4ed8;
+    padding-left: 30px;
+}
+
+/* FLYER */
+.flyer {
+    background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    min-height: 100vh;
+    padding: 140px 20px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #f9fafb;
+    text-align: center;
+}
+
+.title {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    color: #e5f8ff;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.slideLeft {
+    animation: slideLeft 0.8s ease-out forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.subtitle {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 20px 35px;
+    border-radius: 50px;
+    border: 2px solid rgba(248, 250, 252, 0.3);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    max-width: 90%;
+}
+
+.services {
+    display: inline-block;
+    padding: 18px 40px;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0,123,255,0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    animation: slideLeft 0.8s ease-out 0.2s both;
+}
+
+.services:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0,123,255,0.4);
+}
+
+@keyframes slideLeft {
+    from {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* AVANTAGES */
+.avantages {
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f8fafc;
+}
+
+.avantages-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    text-align: center;
+    color: #1a1a1a;
+    margin-bottom: 60px;
+    font-weight: 600;
+}
+
+.avantages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.avantage-card {
+    text-align: center;
+    padding: 40px 25px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+}
+
+.avantage-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.avantage-icon {
+    font-size: 3.5rem;
+    color: #1d4ed8;
+    margin-bottom: 20px;
+}
+
+.avantage-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+/* À PROPOS */
+.apropos {
+    padding: 100px 20px;
+    background: white;
+}
+
+.apropos-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.apropos-text h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: #1a1a1a;
+    margin-bottom: 30px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.apropos-text p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.apropos-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+/* BOUTONS FLOTTANTS */
+.floating-buttons {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 2000;
+}
+
+.float-mail, .float-phone, .float-facebook {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s;
+}
+
+.float-mail { background: linear-gradient(45deg, #2196F3, #21CBF3); }
+.float-phone { background: linear-gradient(45deg, #4CAF50, #8BC34A); }
+.float-facebook { background: #1877F2; }
+
+.float-mail:hover, .float-phone:hover, .float-facebook:hover {
+    transform: translateY(-5px) scale(1.1);
+}
+
+/* FOOTER */
+footer {
+    background: #0f172a;
+    color: #f9fafb;
+    padding: 60px 20px 30px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+.footer-section h3 {
+    color: #1d4ed8;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid #1d4ed8;
+    color: #94a3b8;
+}
+
+/* 
+   RESPONSIVE MOBILE - TABLETTE - DESKTOP
+    */
+
+/* MOBILE PREMIER (768px et moins) */
+@media (max-width: 768px) {
+    /* HEADER MOBILE */
+    .container {
+        padding: 0 15px;
+    }
+    
+    .menu-toggle {
+        display: flex;
+    }
+    
+    .main-menu {
+        position: fixed;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 20px 0;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        gap: 0;
+        margin: 0;
+    }
+    
+    /* Menu ouvert */
+    .mobile-menu-toggle:checked ~ .main-menu {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .main-menu li {
+        border-bottom: 1px solid rgba(29, 78, 216, 0.1);
+        width: 100%;
+    }
+    
+    .menu-item-header {
+        padding: 20px 30px;
+        justify-content: space-between;
+        width: 100%;
+    }
+    
+    /* Sous-menus mobile */
+    .submenu {
+        position: static;
+        box-shadow: none;
+        background: rgba(29, 78, 216, 0.05);
+        margin: 0 30px;
+        border-radius: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    
+    .submenu-toggle:checked ~ .submenu {
+        max-height: 500px;
+        padding: 15px 0;
+    }
+    
+    .submenu-item {
+        padding: 12px 40px;
+        margin: 0;
+    }
+    
+    /* FLYER */
+    .flyer {
+        padding: 120px 15px 60px;
+        min-height: 100vh;
+    }
+    
+    .title {
+        margin-bottom: 25px;
+    }
+    
+    .services {
+        width: 90%;
+        max-width: 300px;
+        padding: 16px 30px;
+        font-size: 1rem;
+    }
+    
+    /* AVANTAGES */
+    .avantages {
+        padding: 60px 15px;
+    }
+    
+    .avantages-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .avantage-card {
+        padding: 30px 20px;
+    }
+    
+    /* À PROPOS */
+    .apropos {
+        padding: 60px 15px;
+    }
+    
+    .apropos-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    
+    /* BOUTONS FLOTTANTS */
+    .floating-buttons {
+        right: 15px;
+        bottom: 15px;
+        gap: 12px;
+    }
+    
+    .float-mail, .float-phone, .float-facebook {
+        width: 55px;
+        height: 55px;
+        font-size: 18px;
+    }
+    
+    /* FOOTER */
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+}
+
+/* TABLETTE (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        padding: 0 30px;
+    }
+    
+    .logo {
+        font-size: 1.6rem;
+    }
+    
+    .main-menu {
+        gap: 1.5rem;
+    }
+    
+    .submenu {
+        min-width: 240px;
+    }
+    
+    .avantages-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}
+
+/* ULTRA PETIT MOBILE */
+@media (max-width: 480px) {
+    .flyer {
+        padding: 110px 10px 50px;
+    }
+    
+    .title {
+        font-size: 1.8rem;
+    }
+    
+    .avantages {
+        padding: 40px 10px;
+    }
+    
+    .apropos {
+        padding: 40px 10px;
+    }
+}

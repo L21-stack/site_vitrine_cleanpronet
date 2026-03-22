@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleanpronet</title>
+    <link rel="stylesheet" href="styles/a-propos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- HEADER RESPONSIVE  -->
+    <header class="header">
+        <nav class="container">
+            <div class="logo">Cleanpronet</div>
+            
+            <!-- Checkbox cachée pour toggle mobile -->
+            <input type="checkbox" id="mobile-menu-toggle" class="mobile-menu-toggle">
+            
+            <!-- Burger -->
+            <label for="mobile-menu-toggle" class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            
+            <!-- Menu principal -->
+            <ul class="main-menu" id="mainMenu">
+                <li class="menu-item">
+                    <a href="index.html" class="menu-item-header">Accueil</a>
+                </li>
+                <li class="menu-item">
+                    <input type="checkbox" id="nettoyage" class="submenu-toggle">
+                    <label for="nettoyage" class="menu-item-header">
+                        Nettoyage <span class="arrow">▼</span>
+                    </label>
+                    <div class="submenu">
+                        <a href="#" class="submenu-item">Nettoyage de voiture</a>
+                        <a href="#" class="submenu-item">Nettoyage Tapis</a>
+                        <a href="#" class="submenu-item">Nettoyage de vitre</a>
+                        <a href="#" class="submenu-item">Nettoyage après chantier</a>
+                        <a href="#" class="submenu-item">Nettoyage après déménagement</a>
+                        <a href="#" class="submenu-item">Nettoyage de canapé</a>
+                        <a href="#" class="submenu-item">Nettoyage complet maison/appart</a>
+                    </div>
+                </li>
+                <li class="menu-item">
+                    <input type="checkbox" id="entreprises" class="submenu-toggle">
+                    <label for="entreprises" class="menu-item-header">
+                        Plomberie <span class="arrow">▼</span>
+                    </label>
+                    <div class="submenu">
+                        <a href="#" class="submenu-item">Réparation de fuite d'eau</a>
+                        <a href="#" class="submenu-item">Emplacement de robinet</a>
+                        <a href="#" class="submenu-item">Intervention d'urgence</a>
+                    </div>
+                </li>
+                <li class="menu-item">
+                    <input type="checkbox" id="autres" class="submenu-toggle">
+                    <label for="autres" class="menu-item-header">
+                        Autres services <span class="arrow">▼</span>
+                    </label>
+                    <div class="submenu">
+                        <a href="#" class="submenu-item">Petits travaux de bricolage</a>
+                        <a href="#" class="submenu-item">Petit dépannage électricité</a>
+                        <a href="#" class="submenu-item">Entretien régulier</a>
+                    </div>
+                </li>
+                <li class="menu-item">
+                    <a href="#apropos" class="menu-item-header">À propos</a>
+                </li>
+                <li class="menu-item">
+                    <a href="#contact" class="menu-item-header">Contact</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENU (identique à ton original, juste les classes ajustées) -->
+    <main class="flyer" id="accueil">
+        <h1 class="title">Cleanpronet Nettoyage & Bricolage de Périgueux</h1>
+        <div class="slideLeft">
+            <p class="subtitle">Cleanpronet Services intervient pour tout type de nettoyage !</p>
+            <a href="service.html" class="services">DÉCOUVRIR NOS SERVICES</a>
+        </div>
+    </main>
+
+    <!-- AVANTAGES -->
+    <section class="avantages" id="avantages">
+        <h2 class="avantages-title">Pourquoi choisir Cleanpronet ?</h2>
+        <div class="avantages-grid">
+            <div class="avantage-card">
+                <div class="avantage-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Intervention rapide</h3>
+                <p>Disponible sous 24h dans un rayon de 30km autour de Périgueux.</p>
+            </div>
+            <div class="avantage-card">
+                <div class="avantage-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3>Produits éco</h3>
+                <p>Produits biodégradables et respectueux de l'environnement.</p>
+            </div>
+            <div class="avantage-card">
+                <div class="avantage-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3>Matériel professionnel</h3>
+                <p>Équipement haut de gamme pour des résultats impeccables.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section class="apropos" id="apropos">
+        <div class="apropos-container">
+            <div class="apropos-text">
+                <h2>Cleanpronet, la qualité et la réactivité au service de votre confort</h2>
+                <p>Basée à Périgueux, Cleanpronet est votre partenaire de confiance pour tous vos besoins en nettoyage, plomberie et petits travaux de bricolage.</p>
+                <p>Chaque intervention est réalisée avec rigueur, discrétion et souci du détail, afin de garantir votre satisfaction totale.</p>
+            </div>
+            <div class="apropos-image">
+                <img src="Images/logo-nettoyage.jpeg" alt="Équipe Cleanpronet">
+            </div>
+        </div>
+    </section>
+
+    <!-- BOUTONS FLOTTANTS -->
+    <div class="floating-buttons">
+        <a href="mailto:cleanpronet24000@gmail.com" class="float-mail" title="Email">
+            <i class="fas fa-envelope"></i>
+        </a>
+        <a href="tel:+33780139462" class="float-phone" title="Appel">
+            <i class="fas fa-phone"></i>
+        </a>
+        <a href="https://www.facebook.com/tonprofil" class="float-facebook" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Cleanpronet Périgueux</h3>
+                <p>Nettoyage • Plomberie • Bricolage</p>
+                <p><i class="fas fa-phone"></i> 07 80 13 94 62</p>
+                <p><i class="fas fa-envelope"></i> cleanpronet24000@gmail.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Zones d'intervention</h3>
+                <p>Périgueux • Boulazac • Marsac • Trélissac • 30km autour</p>
+            </div>
+            <div class="footer-section">
+                <h3>Horaires</h3>
+                <p>Lun-Sam : 8h-20h<br>Urgences 24/7</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Cleanpronet. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>
